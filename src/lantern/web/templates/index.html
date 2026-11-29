@@ -1,7 +1,7 @@
 {% extends "base.html" %}
 {% block main %}
 <section class="hero">
-  <h1>Ask a question. Get a report <span class="hl">you can check.</span></h1>
+  <h1>Ask a question.<br> Get a report <span class="hl">you can check.</span></h1>
   <p class="lede">Lantern reads public sources, keeps a fingerprinted copy of each, and backs every
     sentence with an exact quote.</p>
   {% if missing %}
@@ -66,11 +66,11 @@
   <ul class="cases">
     {% for item in items %}
     <li>
-      <a class="case-tile" href="/investigations/{{ item.id }}">
-        <span class="case-tile-brief">{{ item.brief }}</span>
-        <span class="case-tile-foot">
+      <a class="case-row" href="/investigations/{{ item.id }}">
+        <span class="case-row-brief">{{ item.brief }}</span>
+        <span class="case-row-meta">{% if item.mode == "claim" %}Claim check · {% endif %}{{ "Deep" if item.depth == "deep" else "Quick" }} · {{ item.sources | length }} source{{ "" if item.sources | length == 1 else "s" }}</span>
+        <span class="case-row-side">
           {% if item.status != "done" %}<span class="status s-{{ item.status }}">{{ item.status }}</span>{% endif %}
-          <span>{% if item.mode == "claim" %}Claim check · {% endif %}{{ "Deep" if item.depth == "deep" else "Quick" }} · {{ item.sources | length }} sources</span>
           {% if item.verdict %}<span class="verdict-chip v-{{ item.verdict.label }}">{{ item.verdict.label | capitalize }}</span>{% endif %}
           <time>{{ item.created_at.strftime("%d %b, %H:%M") }}</time>
         </span>
